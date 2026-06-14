@@ -1,0 +1,14 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated report files
+audit_report_*.csv
+
+# Device credentials
+devices.csv
+
+# Virtual environment if added later
+venv/
+.env

@@ -1,0 +1,44 @@
+version 15.4
+service password-encryption
+hostname BRANCH-RTR-01
+!
+aaa new-model
+aaa authentication login default local
+!
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+!
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/1
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+!
+line vty 0 4
+ transport input ssh
+ login authentication default
+ exec-timeout 10 0
+!
+banner login ^
+ WARNING: Authorized access only.
+ All activity is logged and monitored.
+ Unauthorized access is prohibited.
+^
+!
+ntp server 10.0.0.1
+ntp server 10.0.0.2
+!
+logging host 10.0.0.50
+logging trap informational
+logging buffered 16384
+!
+no ip http server
+no ip http secure-server
+!
+snmp-server group NETOPS v3 priv
+snmp-server user admin NETOPS v3 auth sha Str0ngPass priv aes 128 Str0ngPass
+!
+end
